@@ -1,0 +1,6 @@
+#!/bin/sh
+# No-wait emacsclient wrapper: for interactive launches ($mod+d emacs, terminal).
+# -n returns immediately and the frame stays open, so there is no blocked client
+# and no "type C-x 5 0 when done" prompt. Do NOT use this for $EDITOR/sudoedit;
+# use emacs-wait for those (a no-wait editor loses sudoedit changes).
+exec /usr/bin/emacsclient -c -n -a /usr/bin/emacs-31 "$@"

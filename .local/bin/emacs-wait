@@ -1,0 +1,7 @@
+#!/bin/sh
+# Waiting, terminal-frame emacsclient wrapper: for $EDITOR / $VISUAL / $SUDO_EDITOR.
+# -t opens the frame in the current terminal (no GUI window, works over SSH/TTY).
+# No -n, so the invoking program (git commit, sudoedit, ...) blocks until you
+# finish the buffer with C-x # and the edit is signalled back.
+# -a '' : if no daemon is running, start one and connect (instead of a GUI fallback).
+exec /usr/bin/emacsclient -t -a '' "$@"
