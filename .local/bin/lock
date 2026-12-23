@@ -1,0 +1,11 @@
+#!/bin/sh
+# Screen locker, used by xss-lock (see ~/.config/i3/config) and for manual locking.
+# xsecurelock is configured entirely via env vars; tweak to taste. See: man xsecurelock
+export XSECURELOCK_PASSWORD_PROMPT=asterisks     # show * as you type (visible input feedback)
+export XSECURELOCK_SHOW_DATETIME=1               # clock/date on the lock screen (ly-like)
+export XSECURELOCK_SHOW_USERNAME=1
+export XSECURELOCK_SHOW_HOSTNAME=1
+export XSECURELOCK_BACKGROUND_COLOR="#000000"    # Modus Vivendi bg-main
+export XSECURELOCK_FOREGROUND_COLOR="#ffffff"
+export XSECURELOCK_WARNING_COLOR="#ff5f59"       # Modus Vivendi red (shown on wrong password)
+exec xsecurelock
