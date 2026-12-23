@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# deploy-dotfiles-system — place the few dotfiles whose real home is OUTSIDE
+# $HOME (root-owned / vfat) into their destinations.
+#
+# Home dotfiles need nothing: the bare repo's work-tree is $HOME, so
+# `config pull` already updates them in place. This only handles the handful
+# of files the repo keeps a home-side COPY of because their destination is
+# root-owned or on the ESP (where symlinks don't exist).
+#
+# Idempotent: it only writes when the destination differs. Safe to re-run.
+set -euo pipefail
+
+changed=0
+
+deploy() {           # deploy <src-relative-to-HOME> <dest> [mode]
+  local src="$HOME/$1" dst="$2" mode="${3:-0644}"
+  if [[ ! -f "$src" ]]; then
+    printf 'skip  %s (source %s missing)\n' "$dst" "$1"; return
+  fi
+  if sudo cmp -s "$src" "$dst" 2>/dev/null; then
+    printf 'ok    %s (already current)\n' "$dst"; return
+  fi
+  sudo install -D -m "$mode" "$src" "$dst"
+  printf 'SET   %s  <-  %s\n' "$dst" "$1"
+  changed=1
+}
+
+# st: savedconfig. Unversioned path = applies to ANY st version
+# (portage falls back to .../x11-terms/st when the versioned file is absent).
+deploy .config/st/config.h        /etc/portage/savedconfig/x11-terms/st
+
+# rEFInd banner (ESP is vfat: copy, never symlink).
+deploy .config/refind/background.png  /efi/EFI/refind/background.png
+
+echo
+if [[ "$changed" == 1 ]]; then
+  echo "Done. If st's config.h changed, rebuild it:"
+  echo "    sudo emerge --newuse x11-terms/st"
+else
+  echo "Nothing to do — all system configs already in place."
+fi
