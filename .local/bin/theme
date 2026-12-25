@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # theme — switch the whole desktop between Modus dark (vivendi), Modus light
-# (operandi) and the light tempo themes. Touches Emacs, tmux, st, i3, i3status
-# and dmenu; dmesg follows
+# (operandi) and the light tempo themes. Touches Emacs, tmux, st, i3, i3status,
+# dmenu and the X root window; dmesg follows
 # st's palette automatically (named colors). See ~/.config/theme/ and the
 # Modus palette source in Emacs (modus-themes-get-color-value).
 #
@@ -180,6 +180,11 @@ EOF
   fi
   if command -v i3-msg >/dev/null 2>&1 && i3-msg -t get_version >/dev/null 2>&1; then
     i3-msg reload >/dev/null 2>&1 || true
+  fi
+
+  # Root window (~/.xinitrc.local does the same when X starts)
+  if [ -n "${DISPLAY:-}" ] && command -v xsetroot >/dev/null 2>&1; then
+    xsetroot -solid "$bg_main" 2>/dev/null || true
   fi
 }
 
