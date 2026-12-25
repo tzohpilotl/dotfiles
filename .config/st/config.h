@@ -93,8 +93,80 @@ char *termname = "st-256color";
  */
 unsigned int tabspaces = 8;
 
+/*
+ * Compiled-in palette: pick one, then rebuild st. `theme emit-st` (~/.bashrc)
+ * recolours each interactive window to the current theme(1) at startup; this
+ * is what st shows before that, and wherever it does not run (st -e ...).
+ * Keep the values in step with ~/.local/bin/theme.
+ */
+#define THEME_MODUS     0
+#define THEME_TEMPO     1
+#define THEME_TEMPO_TUI 2
+#ifndef ST_THEME
+#define ST_THEME THEME_TEMPO_TUI
+#endif
+
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
+#if ST_THEME == THEME_TEMPO
+	/* Tempo: warm off-white + orange (tempo-theme/tokens.css) */
+	/* 8 normal colors */
+	"#1c1810", /* black */
+	"#c43428", /* red */
+	"#2a7a3a", /* green */
+	"#83631f", /* yellow */
+	"#2d65c1", /* blue */
+	"#764cd5", /* magenta */
+	"#1e7280", /* cyan */
+	"#b0aca6", /* white */
+
+	/* 8 bright colors */
+	"#78746e", /* bright black */
+	"#a92d22", /* bright red */
+	"#236731", /* bright green */
+	"#b74100", /* bright yellow */
+	"#2758a8", /* bright blue */
+	"#6739d1", /* bright magenta */
+	"#1a636f", /* bright cyan */
+	"#ffffff", /* bright white */
+
+	[255] = 0,
+
+	/* more colors can be added after 255 to use with DefaultXX */
+	"#f05500", /* 256: cursor */
+	"#ebc7af", /* 257: reverse cursor */
+	"#1c1810", /* 258: default foreground */
+	"#eae7e0", /* 259: default background */
+#elif ST_THEME == THEME_TEMPO_TUI
+	/* Tempo TUI: parchment monochrome (tokens.css, data-theme="tui") */
+	/* 8 normal colors */
+	"#1c180e", /* black */
+	"#7a1818", /* red */
+	"#1a401e", /* green */
+	"#4c4840", /* yellow */
+	"#4c4840", /* blue */
+	"#4c4840", /* magenta */
+	"#4c4840", /* cyan */
+	"#908c86", /* white */
+
+	/* 8 bright colors */
+	"#6a6660", /* bright black */
+	"#7a1818", /* bright red */
+	"#1a401e", /* bright green */
+	"#1c180e", /* bright yellow */
+	"#1c180e", /* bright blue */
+	"#1c180e", /* bright magenta */
+	"#1c180e", /* bright cyan */
+	"#ebe6d9", /* bright white */
+
+	[255] = 0,
+
+	/* more colors can be added after 255 to use with DefaultXX */
+	"#1c180e", /* 256: cursor */
+	"#bdb9ac", /* 257: reverse cursor */
+	"#1c180e", /* 258: default foreground */
+	"#ebe6d9", /* 259: default background */
+#else
 	/* Modus Operandi (Emacs modus-themes fg-term-* palette) */
 	/* 8 normal colors */
 	"#000000", /* black   */
@@ -123,6 +195,7 @@ static const char *colorname[] = {
 	"#bdbdbd", /* 257: reverse cursor (modus bg-region) */
 	"#000000", /* 258: default foreground (fg-main)     */
 	"#ffffff", /* 259: default background (bg-main)     */
+#endif
 };
 
 

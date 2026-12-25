@@ -9,7 +9,9 @@
 general {
         colors = true
         interval = 5
-        # Modus Operandi (same palette as Emacs, tmux, st and i3)
+        # Defaults only: `theme` copies this file to ~/.config/theme/i3status-<name>.conf
+        # with that palette, and i3bar runs that copy. After editing
+        # this file, re-run `theme <name>` and restart i3 in place ($mod+Shift+r).
         color_good     = "#006800"
         color_degraded = "#6f5500"
         color_bad      = "#a60000"

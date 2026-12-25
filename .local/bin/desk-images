@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+CONFIG="$HOME/.config/desk-images.conf"
+
+case "$1" in
+  add)
+    # desk-images add /path/to/image.png [WxH+X+Y]
+    GEOM="${2:-300x300+100+100}"
+    feh --class "deskimg" --borderless --scale-down --geometry "$GEOM" "$2" &
+    ;;
+  save)
+    : > "$CONFIG"
+    # find all windows with class
+    for win in $(wmctrl -lx | awk '$3 == "deskimg.feh" {print $1}'); do
+      # extract file path
+      img=$(xwininfo -id "$win" | sed -n 's/^xwininfo: Window id: [^ ]* "\(.*\)"/\1/p')
+      # get geometry
+      eval $(xwininfo -id "$win" | awk '
+        /Width:/ {w=$2}
+        /Height:/ {h=$2}
+        /Absolute upper-left X:/ {x=$4}
+        /Absolute upper-left Y:/ {y=$4}
+        END {printf "w=%s h=%s x=%s y=%s", w, h, x, y}
+      ')
+      [ -f "$img" ] && echo "${w}x${h}+${x}+${y}|${img}" >> "$CONFIG"
+    done
+    echo "Saved layout to $CONFIG"
+    ;;
+  restore)
+    pkill -f "feh --class deskimg" 2>/dev/null
+    [ -f "$CONFIG" ] || exit 0
+    while IFS='|' read -r geom img; do
+      [ -f "$img" ] && feh --class "deskimg" --borderless --scale-down --geometry "$geom" "$img" &
+    done < "$CONFIG"
+    ;;
+  *)
+    echo "Usage: $0 {add <image> [WxH+X+Y] | save | resotre}"
+    ;;
+esac
