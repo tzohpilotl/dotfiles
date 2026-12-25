@@ -199,7 +199,7 @@ EOF
 EOF
   fi
 
-  # Root window (~/.xinitrc.local does the same when X starts)
+  # Root window (~/.xinitrc does the same when X starts)
   if [ -n "${DISPLAY:-}" ] && command -v xsetroot >/dev/null 2>&1; then
     xsetroot -solid "$bg_main" 2>/dev/null || true
   fi

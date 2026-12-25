@@ -27,7 +27,21 @@ deploy() {           # deploy <src-relative-to-HOME> <dest> [mode]
 
 # st: savedconfig. Unversioned path = applies to ANY st version
 # (portage falls back to .../x11-terms/st when the versioned file is absent).
-deploy .config/st/config.h        /etc/portage/savedconfig/x11-terms/st
+# Font size is per machine: put a pixel size (e.g. 22) in the untracked file
+# ~/.config/st/font-size to override the one in config.h.
+st_config=.config/st/config.h
+if [[ -f "$HOME/.config/st/font-size" ]]; then
+  size="$(tr -d '[:space:]' <"$HOME/.config/st/font-size")"
+  if [[ ! "$size" =~ ^[1-9][0-9]*$ ]]; then
+    echo "error: ~/.config/st/font-size must be a whole number, got '$size'" >&2
+    exit 1
+  fi
+  mkdir -p "$HOME/.cache"
+  sed -E "/^static char \*font = /s/pixelsize=[0-9]+/pixelsize=$size/" \
+    "$HOME/$st_config" >"$HOME/.cache/st-config.h"
+  st_config=.cache/st-config.h
+fi
+deploy "$st_config"               /etc/portage/savedconfig/x11-terms/st
 
 # rEFInd banner (ESP is vfat: copy, never symlink).
 deploy .config/refind/background.png  /efi/EFI/refind/background.png

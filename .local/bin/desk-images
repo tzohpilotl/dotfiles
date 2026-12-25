@@ -3,9 +3,8 @@ CONFIG="$HOME/.config/desk-images.conf"
 
 case "$1" in
   add)
-    # desk-images add /path/to/image.png [WxH+X+Y]
-    GEOM="${2:-300x300+100+100}"
-    feh --class "deskimg" --borderless --scale-down --geometry "$GEOM" "$2" &
+    # desk-images add /path/to/image.png
+    feh --class "deskimg" --borderless --scale-down "$2" &
     ;;
   save)
     : > "$CONFIG"
@@ -33,6 +32,6 @@ case "$1" in
     done < "$CONFIG"
     ;;
   *)
-    echo "Usage: $0 {add <image> [WxH+X+Y] | save | resotre}"
+    echo "Usage: $0 {add <image> | save | restore}"
     ;;
 esac
