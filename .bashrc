@@ -41,6 +41,10 @@ if [ -z "$TMUX" ] && command -v theme &> /dev/null; then
   theme emit-st 2>/dev/null
 fi
 
+# Claude Code rounds its colours to the 256-colour palette inside tmux unless
+# told otherwise; tmux and st both handle exact colours here.
+export CLAUDE_CODE_TMUX_TRUECOLOR=1
+
 if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
   tmux attach-session -t default || tmux new-session -s default
 fi
